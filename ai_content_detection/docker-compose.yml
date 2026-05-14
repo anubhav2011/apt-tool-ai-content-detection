@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "7864:7864"
+    environment:
+      - ENV=production
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=7864
+      - LOG_LEVEL=INFO
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=gpt-4o-mini
+      - USE_OPENAI=1
+      - DEVICE=auto
+      - MAX_TEXT_CHARS=8000
+      - MIN_TEXT_CHARS=20
+    volumes:
+      - ./model_cache:/app/model_cache
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7864/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped

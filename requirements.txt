@@ -1,0 +1,33 @@
+# FastAPI and Web Framework
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+# SQLAlchemy ORM and Database
+sqlalchemy
+pymysql
+cryptography
+# Computer Vision and AI
+opencv-python
+opencv-contrib-python
+mediapipe
+numpy
+# YOLO Object Detection (optional; only needed if ENABLE_YOLO_OBJECT_DETECTION=True)
+#ultralytics
+
+# HTTP and Utilities
+scikit-image==0.24.0
+requests
+python-dotenv
+boto3
+pillow
+scipy
+apscheduler
+openvino
+openvino-dev
+onnx
+onnxruntime
+aiofiles
+python-dotenv
+
