@@ -1,7 +1,7 @@
 """
-FastAPI Backend for AI Proctoring System
+FastAPI Backend for AI Proctoring System & AI Content Detection
 Production-ready, CPU-optimized, enterprise-grade
-Restructured with clean architecture
+Restructured with clean architecture - Unified service entry point
 """
 import sys
 import os
@@ -52,7 +52,7 @@ async def lifespan(app: FastAPI):
     """Application lifecycle management."""
     # ── Startup ──────────────────────────────────────────────────────────
     debug_logger.info(
-        "AI Proctoring System v2.0 starting up… | version=%s | debug=%s",
+        "AI Proctoring & Content Detection System v2.0 starting up… | version=%s | debug=%s",
         APP_VERSION,
         is_debug_env(),
     )
@@ -120,6 +120,16 @@ async def lifespan(app: FastAPI):
                 "until model files are available."
             )
 
+    # Initialize AI Content Detection models
+    try:
+        debug_logger.info("Initializing AI Content Detection models...")
+        from app.services.ai_content_detection.services.detection_service import DetectionService
+        detection_service = DetectionService()
+        debug_logger.info("AI Content Detection models ready")
+    except Exception as e:
+        debug_logger.warning(f"AI Content Detection initialization failed: {e}")
+        # Don't fail startup, just warn
+
     # Scheduler (failures logged with traceback in debug_logs via start_scheduler)
     start_scheduler()
     # debug_logger.info("Background scheduler started")
@@ -127,7 +137,7 @@ async def lifespan(app: FastAPI):
     yield  # ── application runs here ──
 
     # ── Shutdown ─────────────────────────────────────────────────────────
-    debug_logger.info("AI Proctoring System shutting down…")
+    debug_logger.info("AI Proctoring & Content Detection System shutting down…")
     stop_scheduler()
 
 
@@ -136,9 +146,10 @@ async def lifespan(app: FastAPI):
 # ─────────────────────────────────────────────────────────────────────────────
 
 app = FastAPI(
-    title="AI Proctoring System API",
+    title="AI Proctoring & Content Detection System API",
     description=(
         "CPU-optimized video proctoring with count-based detection, "
+        "AI content detection via ensemble analyzers, "
         "database storage, and automatic retry scheduler."
     ),
     version=APP_VERSION,
@@ -185,3 +196,4 @@ if __name__ == "__main__":
         reload=False,
         log_level="debug" if is_debug_env() else "info",
     )
+
